@@ -1,129 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Svale — Field guide for AI agent builders (coming soon)</title>
-  <meta name="description" content="Svale is a curated guide to the tools, MCP servers, and APIs you can use to build AI agents. Coming soon." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #ffffff;
-      color: #111827;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-      max-width: 520px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .wordmark {
-      font-size: clamp(56px, 12vw, 88px);
-      font-weight: 600;
-      letter-spacing: -3px;
-      color: #111827;
-      line-height: 1;
-      margin-bottom: 24px;
-    }
-
-    .tagline {
-      font-size: 18px;
-      font-weight: 400;
-      color: #374151;
-      margin-bottom: 20px;
-      letter-spacing: -0.2px;
-    }
-
-    .description {
-      font-size: 15px;
-      color: #6b7280;
-      line-height: 1.7;
-      margin-bottom: 40px;
-    }
-
-    .notify {
-      display: flex;
-      gap: 0;
-      max-width: 380px;
-      margin: 0 auto 16px;
-    }
-
-    .notify input {
-      flex: 1;
-      font-family: inherit;
-      font-size: 14px;
-      padding: 10px 14px;
-      border: 1px solid #d1d5db;
-      border-right: none;
-      border-radius: 8px 0 0 8px;
-      outline: none;
-      color: #111827;
-      background: #f9fafb;
-      transition: border-color 0.15s;
-    }
-
-    .notify input:focus {
-      border-color: #9ca3af;
-      background: #fff;
-    }
-
-    .notify input::placeholder { color: #9ca3af; }
-
-    .notify a {
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 18px;
-      background: #111827;
-      color: #fff;
-      border-radius: 0 8px 8px 0;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .notify a:hover { background: #1f2937; }
-
-    .hint {
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 0;
-    }
-
-    footer {
-      margin-top: 72px;
-      font-size: 13px;
-      color: #9ca3af;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Svale — Field guide for AI agent builders</title>
+  <meta name="description" content="A curated directory of tools, MCP servers, frameworks, and APIs for building AI agents.">
+  <meta property="og:title" content="Svale — Field guide for AI agent builders">
+  <meta property="og:description" content="A curated directory of tools, MCP servers, frameworks, and APIs for building AI agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://svale.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-  <main>
-    <div class="wordmark">Svale</div>
-    <p class="tagline">A field guide for AI agent builders.</p>
-    <p class="description">
-      Svale is a curated guide to the tools, MCP servers, and APIs
-      you can use to build AI agents. Coming soon.
-    </p>
 
-    <div class="notify">
-      <input type="email" placeholder="your@email.com" />
-      <a href="mailto:tollak85@gmail.com?subject=Notify me when Svale launches">Notify me</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <svg class="brand-logo" viewBox="0 0 864 422" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="863,349 703,247 757,101 623,167 630,207 396,279 423,207 576,91 455,112 454,92 632,0 262,80 248,91 194,231 106,212 66,229 40,264 0,285 107,307 142,356 311,421 417,374 418,364 448,367 694,321 698,349"/>
+      </svg>
+      <span class="brand-name" title="Named after the bird whose tail inspired the dovetail joint">Svale</span>
+    </a>
+    <nav class="site-nav">
+      <a href="start.html" class="nav-link">Glossary</a>
+      <a href="data/tools.json" class="nav-link" target="_blank" rel="noopener">JSON API</a>
+      <a href="https://tally.so" class="nav-link nav-cta" target="_blank" rel="noopener">Submit a tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-headline">A field guide for AI agent builders.</h1>
+      <p class="hero-subline">Curated tools, MCP servers, and APIs — with plain-English explanations for everyone.</p>
+      <div class="hero-ctas">
+        <a href="start.html" class="hero-cta">Start here →</a>
+        <a href="start.html#glossary" class="hero-cta-outline">Glossary</a>
+      </div>
     </div>
-    <p class="hint">No spam. One email when it's ready.</p>
-  </main>
+  </section>
 
-  <footer>Built in Norway 🇳🇴</footer>
+  <div class="page-inner">
+
+    <div class="directory-head">
+      <div>
+        <h2 class="directory-title">Agent Tools</h2>
+        <p class="directory-subtitle">Tools, MCP servers, frameworks, and APIs for AI agent builders.</p>
+      </div>
+      <div class="update-meta" id="updateMeta"></div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 16 16" fill="currentColor" width="14" height="14" aria-hidden="true">
+          <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.099zm-5.242 1.406a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+        </svg>
+        <input type="search" id="search" placeholder="Search tools…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="filter-row">
+        <div class="category-pills" id="categoryPills"></div>
+        <div class="toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="mcpOnly" class="toggle-input">
+            <span>MCP only</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="freeOnly" class="toggle-input">
+            <span>Free only</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-meta">
+      <span id="resultsCount"></span>
+    </div>
+
+    <div class="tool-list" id="toolList" role="list">
+      <div class="loading">Loading tools…</div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">
+      <svg class="footer-logo" viewBox="0 0 864 422" fill="currentColor" aria-hidden="true">
+        <polygon points="863,349 703,247 757,101 623,167 630,207 396,279 423,207 576,91 455,112 454,92 632,0 262,80 248,91 194,231 106,212 66,229 40,264 0,285 107,307 142,356 311,421 417,374 418,364 448,367 694,321 698,349"/>
+      </svg>
+      <span title="Named after the bird whose tail inspired the dovetail joint">Svale</span> · Vibed in Norway 🇳🇴
+    </span>
+    <span class="footer-links">
+      <a href="mailto:hi@svale.dev" class="footer-link">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<script src="data/tools.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

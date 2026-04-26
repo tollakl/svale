@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start here — Svale</title>
+  <meta name="description" content="New to AI agent tools? Learn the 9 core concepts every agent builder needs to know.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand">
+      <svg class="brand-logo" viewBox="0 0 864 422" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="863,349 703,247 757,101 623,167 630,207 396,279 423,207 576,91 455,112 454,92 632,0 262,80 248,91 194,231 106,212 66,229 40,264 0,285 107,307 142,356 311,421 417,374 418,364 448,367 694,321 698,349"/>
+      </svg>
+      <span class="brand-name" title="Named after the bird whose tail inspired the dovetail joint">Svale</span>
+    </a>
+    <nav class="site-nav">
+      <a href="start.html" class="nav-link active">Glossary</a>
+      <a href="data/tools.json" class="nav-link" target="_blank" rel="noopener">JSON API</a>
+      <a href="https://tally.so" class="nav-link nav-cta" target="_blank" rel="noopener">Submit a tool</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-header">
+    <div class="page-header-inner">
+      <h1 class="page-title">Start here</h1>
+      <p class="page-desc">New to agent tools? These 9 concepts unlock the rest. Each card has plain-English context, real syntax examples, and a direct link to ask Claude for help.</p>
+    </div>
+  </div>
+
+  <div class="glossary-section" id="glossary">
+    <p class="section-heading">Glossary</p>
+    <div class="glossary-grid">
+
+      <div class="glossary-card">
+        <div class="card-label">Agent</div>
+        <div class="card-term">AI Agent</div>
+        <div class="card-def">An AI program that takes actions, not just chat. You give it a goal and it figures out which tools to use to complete it.</div>
+        <pre class="card-code">while not done:
+    thought = llm(goal)
+    action  = tool(thought)
+    obs     = action()
+    goal    = update(goal, obs)</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-an-agent.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=Explain%20what%20an%20AI%20agent%20is%20in%20simple%20terms.%20Give%20me%20a%20real-world%20example%20I%20can%20build." class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">MCP</div>
+        <div class="card-term">Model Context Protocol</div>
+        <div class="card-def">A standard for how agents talk to tools. Like USB — before it, every tool needed a different cable. MCP is one plug for everything.</div>
+        <pre class="card-code">{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["@github/mcp"]
+    }
+  }
+}</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-mcp.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=Explain%20MCP%20%28Model%20Context%20Protocol%29%20like%20I%27m%20new%20to%20coding.%20Why%20does%20it%20matter%3F" class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">MCP server</div>
+        <div class="card-term">MCP Server</div>
+        <div class="card-def">A tool wrapped in the MCP protocol. Plug it in and any agent can use it — zero custom integration code required.</div>
+        <pre class="card-code">{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/you/Documents"
+      ]
+    }
+  }
+}</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-an-mcp-server.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=What%27s%20an%20MCP%20server%3F%20Walk%20me%20through%20what%20one%20does%20step%20by%20step." class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">API</div>
+        <div class="card-term">Application Programming Interface</div>
+        <div class="card-def">A structured way for two programs to talk. Your agent sends a request to a URL; the service returns data.</div>
+        <pre class="card-code">POST api.example.com/messages
+{
+  "text": "Hello from my agent"
+}
+
+→ { "id": "msg_123", "status": "sent" }</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-an-api.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=Explain%20APIs%20in%20plain%20English%20with%20a%20real-world%20example.%20I%27m%20new%20to%20coding." class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">endpoint</div>
+        <div class="card-term">API Endpoint</div>
+        <div class="card-def">A specific URL your agent sends requests to. One service can have many endpoints for different actions.</div>
+        <pre class="card-code">GET    /v1/users      # list all
+POST   /v1/users      # create
+GET    /v1/users/42   # fetch one
+DELETE /v1/users/42   # remove</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-an-api.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=What%27s%20an%20API%20endpoint%20and%20how%20do%20I%20figure%20out%20which%20ones%20a%20service%20has%3F" class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">auth</div>
+        <div class="card-term">Authentication</div>
+        <div class="card-def">Proof your agent is allowed to use the tool. Usually an API key in the request header. Store in <code>.env</code>, never in code.</div>
+        <pre class="card-code">Authorization: Bearer sk-abc123
+
+# .env  (add to .gitignore)
+API_KEY=sk-abc123</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-auth.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=How%20do%20I%20authenticate%20API%20requests%20safely%3F%20Walk%20me%20through%20the%20basics%20with%20examples." class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">.env</div>
+        <div class="card-term">Environment Variables</div>
+        <div class="card-def">A file holding secrets your code reads at startup. Always in <code>.gitignore</code> — never commit it.</div>
+        <pre class="card-code"># .env
+OPENAI_KEY=sk-...
+SLACK_TOKEN=xoxb-...
+
+# .gitignore
+.env</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-dotenv.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=Why%20do%20developers%20use%20.env%20files%3F%20How%20do%20I%20set%20one%20up%20and%20use%20it%20safely%3F" class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">LLM agnostic</div>
+        <div class="card-term">Works with any AI model</div>
+        <div class="card-def">Not locked to one provider. Works with Claude, GPT-4, Gemini, or any local model.</div>
+        <pre class="card-code"># All work:
+model = "claude-sonnet-4-6"
+model = "gpt-4o"
+model = "gemini-2.0-flash"</pre>
+        <div class="card-actions">
+          <a href="learn/what-is-llm-agnostic.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=What%20does%20it%20mean%20for%20a%20tool%20to%20be%20LLM%20agnostic%3F%20Why%20does%20that%20matter%20for%20me%3F" class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+      <div class="glossary-card">
+        <div class="card-label">npx</div>
+        <div class="card-term">Node Package Runner</div>
+        <div class="card-def">Runs an npm package once without installing it permanently. Almost every MCP server config snippet starts with <code>npx</code>.</div>
+        <pre class="card-code">npx @modelcontextprotocol/server-filesystem</pre>
+        <div class="card-actions">
+          <a href="learn/npm-vs-npx.html" class="card-read-more">Read more →</a>
+          <a href="https://claude.ai/new?q=Explain%20npx%20versus%20npm.%20When%20do%20I%20use%20each%20one%3F" class="card-ask-claude" target="_blank" rel="noopener">✦ Ask Claude</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">
+      <svg class="footer-logo" viewBox="0 0 864 422" fill="currentColor" aria-hidden="true">
+        <polygon points="863,349 703,247 757,101 623,167 630,207 396,279 423,207 576,91 455,112 454,92 632,0 262,80 248,91 194,231 106,212 66,229 40,264 0,285 107,307 142,356 311,421 417,374 418,364 448,367 694,321 698,349"/>
+      </svg>
+      <span title="Named after the bird whose tail inspired the dovetail joint">Svale</span> · Vibed in Norway 🇳🇴
+    </span>
+    <span class="footer-links">
+      <a href="index.html" class="footer-link">← Back to directory</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
